@@ -1,0 +1,40 @@
+<%- include("partials/header.ejs") %>
+
+<h1 class mb="mb-4">Famous Quotes - Admin Section</h1>
+
+<div class="d-grid gap-3 col-md-6 mx-auto">
+
+    <form action="/author/new">
+
+        <button class="btn btn-primary w-100">
+            Add Authors
+        </button>
+
+    </form>
+
+    <form action="/quote/new">
+
+        <button class="btn btn-primary w-100">
+            Add quotes
+        </button>
+
+    </form>
+
+    <form action="/authors">
+
+        <button class="btn btn-outline-success w-100">
+            List Authors
+        </button>
+
+    </form>
+
+    <form action="/quotes">
+
+        <button class="btn btn-outline-success w-100">
+            List Quotes
+        </button>
+    </form>
+
+</div>
+
+<%- include("partials/footer.ejs") %>

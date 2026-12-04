@@ -1,0 +1,55 @@
+<%- include("partials/header.ejs") %>
+
+<h1 class="mb-4">Update/Delete Authors</h1>
+
+<div class="card p-4 shadow-sm">
+
+    <div class="table-responsive">
+
+        <table class="table table-striped table-hover align-middle">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>Author</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <% for (let i = 0; i < authors.length; i++) { %>
+
+                    <tr>
+
+                        <td>
+                            <%= authors[i].firstName %>
+                            <%= authors[i].lastName %>
+                        </td>
+
+                        <td>
+
+                            <a href="/author/edit?authorId=<%= authors[i].authorId %>"
+                               class="btn btn-primary btn-sm">
+                                Update
+                            </a>
+
+                            <a href="/author/delete?authorId=<%= authors[i].authorId %>"
+                               class="btn btn-danger btn-sm">
+                                Delete
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                <% } %>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<%- include("partials/footer.ejs") %>

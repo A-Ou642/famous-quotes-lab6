@@ -1,0 +1,45 @@
+<%- include("partials/header.ejs") %>
+
+<h1 class="mb-4">Add New Quote</h1>
+
+<form method="POST" action="/quote/new" class="card p-4 shadow-sm">
+
+    <label class="form-label">Quote:</label>
+    <textarea name="quote"
+              class="form-control mb-3"></textarea>
+
+    <label class="form-label">Author:</label>
+    <select name="authorId" class="form-select mb-3">
+
+        <% for (let author of authors) { %>
+            <option value="<%= author.authorId %>">
+                <%= author.firstName %> <%= author.lastName %>
+            </option>
+        <% } %>
+
+    </select>
+
+    <label class="form-label">Category:</label>
+    <select name="category" class="form-select mb-3">
+
+        <% for (let category of categories) { %>
+            <option value="<%= category.category %>">
+                <%= category.category %>
+            </option>
+        <% } %>
+
+    </select>
+
+    <label class="form-label">Likes:</label>
+    <input type="number"
+           name="likes"
+           min="0"
+           class="form-control mb-3">
+
+    <button class="btn btn-success">
+        Add Quote
+    </button>
+
+</form>
+
+<%- include("partials/footer.ejs") %>

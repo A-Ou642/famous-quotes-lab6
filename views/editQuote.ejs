@@ -1,0 +1,64 @@
+<%- include("partials/header.ejs") %>
+
+<h1 class="mb-4">Update Quote</h1>
+
+<form method="POST" action="/quote/edit" class="card p-4 shadow-sm">
+
+    <input type="hidden"
+           name="quoteId"
+           value="<%= quoteInfo[0].quoteId %>">
+
+    <label class="form-label">Quote:</label>
+    <textarea name="quote"
+              class="form-control mb-3"><%= quoteInfo[0].quote %></textarea>
+
+    <label class="form-label">Author:</label>
+    <select name="authorId" class="form-select mb-3">
+
+        <% for (let author of authors) { %>
+
+            <option value="<%= author.authorId %>"
+                <% if (author.authorId == quoteInfo[0].authorId) { %>
+                    selected
+                <% } %>>
+
+                <%= author.firstName %> <%= author.lastName %>
+
+            </option>
+
+        <% } %>
+
+    </select>
+
+    <label class="form-label">Category:</label>
+    <select name="category" class="form-select mb-3">
+
+        <% for (let category of categories) { %>
+
+            <option value="<%= category.category %>"
+                <% if (category.category == quoteInfo[0].category) { %>
+                    selected
+                <% } %>>
+
+                <%= category.category %>
+
+            </option>
+
+        <% } %>
+
+    </select>
+
+    <label class="form-label">Likes:</label>
+    <input type="number"
+           name="likes"
+           min="0"
+           value="<%= quoteInfo[0].likes %>"
+           class="form-control mb-3">
+
+    <button class="btn btn-primary">
+        Update Quote
+    </button>
+
+</form>
+
+<%- include("partials/footer.ejs") %>

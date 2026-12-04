@@ -1,0 +1,60 @@
+<%- include("partials/header.ejs") %>
+
+<h1 class="mb-4">Update/Delete Quotes</h1>
+
+<div class="card p-4 shadow-sm">
+
+    <div class="table-responsive">
+
+        <table class="table table-striped table-hover align-middle">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>Quote</th>
+                    <th>Author</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <% for (let x = 0; x < quotes.length; x++) { %>
+
+                    <tr>
+
+                        <td>
+                            "<%= quotes[x].quote %>"
+                        </td>
+
+                        <td>
+                            <%= quotes[x].firstName %>
+                            <%= quotes[x].lastName %>
+                        </td>
+
+                        <td class="text-nowrap">
+
+                            <a href="/quote/edit?quoteId=<%= quotes[x].quoteId %>"
+                               class="btn btn-primary btn-sm">
+                                Update
+                            </a>
+
+                            <a href="/quote/delete?quoteId=<%= quotes[x].quoteId %>"
+                               class="btn btn-danger btn-sm">
+                                Delete
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                <% } %>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<%- include("partials/footer.ejs") %>
